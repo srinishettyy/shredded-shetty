@@ -2,295 +2,327 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shredded Shetty · Dream Physique | Glass Method</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Glass Method · Dream Physique | 6-Week Builder</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #070707; color: #EDE8DF; font-family: 'Segoe UI', system-ui, sans-serif; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-    
-    /* Header */
-    .header { background: linear-gradient(150deg,#070707,#0F0C05); border-bottom: 1px solid #1E1E1E; padding: 44px 28px 32px; text-align: center; }
-    .header h1 { font-size: clamp(28px,5vw,52px); color: #C8A84B; letter-spacing: 2px; }
-    .header p { color: #7A7A7A; margin-top: 10px; }
-    
-    /* Phase Bar */
-    .phase-bar { display: flex; gap: 1px; background: #1E1E1E; margin-bottom: 20px; }
-    .phase { flex: 1; padding: 12px; text-align: center; background: #0E0E0E; }
-    .phase.active { background: #1A1A1A; border-bottom: 2px solid #C8A84B; }
-    .phase-label { font-size: 12px; font-weight: bold; color: #C8A84B; }
-    .phase-name { font-size: 14px; font-weight: bold; }
-    
-    /* Week & Day Buttons */
-    .week-buttons, .day-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .week-btn, .day-btn { background: #0E0E0E; border: 1px solid #1E1E1E; color: #7A7A7A; padding: 10px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
-    .week-btn.active, .day-btn.active { background: #C8A84B; color: #070707; border-color: #C8A84B; }
-    .day-btn { flex: 1; text-align: center; min-width: 60px; }
-    
-    /* Workout Content */
-    .workout-card { background: #0E0E0E; border: 1px solid #1E1E1E; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .day-title { font-size: 28px; color: #C8A84B; margin-bottom: 8px; }
-    .day-sub { color: #4A4A4A; font-size: 12px; margin-bottom: 20px; }
-    
-    .glass-tip { background: #0A0800; border: 1px solid rgba(200,168,75,0.3); border-radius: 8px; padding: 16px; margin-bottom: 20px; font-size: 13px; color: #C8A84B; }
-    
-    .exercise { background: #141414; border: 1px solid #252525; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-    .exercise-header { padding: 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .exercise-name { font-weight: bold; font-size: 16px; }
-    .exercise-tag { background: #C8A84B20; border: 1px solid #C8A84B60; color: #C8A84B; padding: 2px 8px; border-radius: 20px; font-size: 9px; margin-left: 10px; }
-    .exercise-sets { color: #C8A84B; font-weight: bold; }
-    .exercise-detail { padding: 16px; border-top: 1px solid #252525; background: #0A0A0A; color: #7A7A7A; font-size: 13px; line-height: 1.6; display: none; }
-    .exercise.open .exercise-detail { display: block; }
-    
-    .bfr-btn { width: 100%; background: #1A0A05; border: 1px solid #A93226; border-radius: 8px; padding: 16px; cursor: pointer; text-align: left; margin-top: 10px; }
-    .bfr-panel { background: #0A0300; border: 1px solid #A9322644; border-radius: 8px; padding: 16px; margin-top: 8px; display: none; }
-    .bfr-panel.open { display: block; }
-    
-    .rest-day { text-align: center; padding: 60px; background: #0E0E0E; border-radius: 12px; }
-    
-    footer { text-align: center; padding: 24px; color: #4A4A4A; font-size: 10px; border-top: 1px solid #1E1E1E; margin-top: 20px; }
-    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #070707;
+      color: #EDE8DF;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Georgia', serif;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* custom scroll / smoothness */
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 28px;
+    }
+
+    /* hack tag */
+    .hack-tag {
+      font-size: 8.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* transitions */
+    .ex-card, .day-tab, .week-btn, .detail-panel {
+      transition: all 0.2s ease;
+    }
+
+    .phase-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #1E1E1E;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 22px;
+    }
+
+    .week-flex {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .glass-tip {
+      background: #0A0800;
+      border: 1px solid rgba(200, 168, 75, 0.2);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #C8A84B;
+      line-height: 1.85;
+    }
+
+    .grid-why {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
     @media (max-width: 640px) {
-      .container { padding: 12px; }
-      .day-btn { min-width: 45px; font-size: 10px; }
-      .exercise-name { font-size: 14px; }
+      .container {
+        padding: 16px;
+      }
+      .day-grid {
+        gap: 2px;
+      }
+      .day-tab-text {
+        font-size: 7px;
+      }
     }
   </style>
 </head>
 <body>
-<div class="header">
-  <h1>🔥 SHREDDED SHETTY 🔥</h1>
-  <p>Charles Glass Method · 6-Week Dream Physique · Built for 5'4" | 69kg</p>
-  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px;">
-    <span style="background:#0C0A05; padding:4px 12px; border-radius:20px; font-size:10px;">Back ×2/week</span>
-    <span style="background:#0C0A05; padding:4px 12px; border-radius:20px; font-size:10px;">Legs ×2/week</span>
-    <span style="background:#0C0A05; padding:4px 12px; border-radius:20px; font-size:10px;">Shoulders ×3/week</span>
-    <span style="background:#0C0A05; padding:4px 12px; border-radius:20px; font-size:10px;">BFR Every Session</span>
-  </div>
-</div>
 
-<div class="container">
-  <!-- Phase Bar -->
-  <div class="phase-bar" id="phaseBar"></div>
-  
-  <!-- Week Selector -->
-  <div class="week-buttons" id="weekButtons"></div>
-  
-  <!-- Day Selector -->
-  <div class="day-buttons" id="dayButtons"></div>
-  
-  <!-- Workout Content -->
-  <div id="workoutContent"></div>
-  
-  <footer>BUILD THE DREAM PHYSIQUE · Charles Glass Method · Every exercise has a biomechanical reason</footer>
-</div>
+<div id="root"></div>
 
 <script>
-  // ============================================================
-  // COMPLETE WORKOUT DATA
-  // ============================================================
-  const phases = [
-    { weeks: "1–2", label: "ADAPT", color: "#3B82F6", rpe: "RPE 6–7", rest: "90s / 60s" },
-    { weeks: "3–4", label: "STIMULATE", color: "#22C55E", rpe: "RPE 7–8", rest: "75s / 45s" },
-    { weeks: "5–6", label: "SCULPT", color: "#C8A84B", rpe: "RPE 8–9", rest: "60s / 30s" }
-  ];
-  
-  const weekToPhase = [0, 0, 1, 1, 2, 2];
-  
-  const days = [
-    { day: "MON", label: "BACK + BICEPS", icon: "🦅", color: "#3B82F6", sub: "Lat Width · Mid-Back · Bicep Size" },
-    { day: "TUE", label: "CHEST + TRICEPS", icon: "💪", color: "#F97316", sub: "Chest Fullness · Lower Chest · Tricep Mass" },
-    { day: "WED", label: "LEGS A", icon: "🦵", color: "#22C55E", sub: "Quad · VMO · Sweep · Teardrop" },
-    { day: "THU", label: "SHOULDERS + BACK", icon: "🏔️", color: "#A855F7", sub: "Delt Width · Back Thickness" },
-    { day: "FRI", label: "LEGS B", icon: "🔥", color: "#EC4899", sub: "Hamstring · Glute · Detail" },
-    { day: "SAT", label: "ARMS + ABS", icon: "⚡", color: "#EAB308", sub: "Bicep Peak · Tricep Mass · Core" },
-    { day: "SUN", label: "REST", icon: "🌙", color: "#4A4A4A", sub: "Supercompensation · Sleep · Grow" }
-  ];
-  
-  // Exercise database (abbreviated for space - full version has all exercises)
-  const getExercises = (dayLabel, weekIdx) => {
-    const phase = weekToPhase[weekIdx];
-    const sets = phase === 0 ? "4×10" : phase === 1 ? "4×8" : "5×8 +drop";
-    
-    const exercisesByDay = {
-      "BACK + BICEPS": [
-        { name: "Dead Hang Wide-Grip Pull-Up", hack: "STRETCH HACK", why: "Dead hang at bottom = full lat stretch", tech: "Shoulders fully elevate. Pull chest to bar. 4-sec descent." },
-        { name: "Incline Bench Lat Pulldown", hack: "GLASS SIGNATURE", why: "Upper lat isolation", tech: "Face-up on incline. Pull to upper chest." },
-        { name: "EZ Bar Drag Curl", hack: "GLASS SIGNATURE", why: "Constant tension biceps", tech: "Bar on torso. Elbows travel backward." },
-        { name: "Incline DB Curl", hack: "STRETCH HACK", why: "Long head stretch = peak", tech: "Arms behind body. Supinate hard." }
-      ],
-      "CHEST + TRICEPS": [
-        { name: "Low Incline DB Press (25°)", hack: "GLASS ANGLE", why: "Upper chest activation", tech: "Two-step rep: pause bottom, pause halfway." },
-        { name: "Decline Bench Press", hack: "GLASS PRIORITY", why: "Complete chest fullness", tech: "Lower to lower chest. Two-step rep." },
-        { name: "Overhead Cable Tricep Extension", hack: "LONG HEAD HACK", why: "2/3 of tricep mass", tech: "Elbows pinned beside head. Full stretch." }
-      ],
-      "LEGS A": [
-        { name: "Heels Elevated Squat", hack: "YOUR TECHNIQUE 🔥", why: "Obliterates VMO", tech: "Load on thighs. Two-step rep." },
-        { name: "Leg Press (Feet Low)", hack: "POSITION HACK", why: "Max quad range", tech: "Feet low, close. Never lock out." },
-        { name: "Leg Extension (Toes Out)", hack: "VMO ISOLATION", why: "Teardrop separation", tech: "2-sec squeeze at top." }
-      ],
-      "SHOULDERS + BACK": [
-        { name: "Cable Lateral Raise", hack: "TENSION ARC", why: "Full tension at bottom", tech: "Lean away from stack. Single arm." },
-        { name: "Seated DB Overhead Press", hack: "ROTATION HACK", why: "All three heads", tech: "Rotate from palms-in to palms-out." },
-        { name: "T-Bar Row", hack: "INITIATION HACK", why: "Mid-back thickness", tech: "Scapula first, then pull." }
-      ],
-      "LEGS B": [
-        { name: "Deficit Romanian Deadlift", hack: "RANGE HACK", why: "Deeper hamstring stretch", tech: "Stand on plates. 4-sec descent." },
-        { name: "Lying Leg Curl", hack: "GLASS TWO-STEP", why: "No momentum", tech: "Pause at full stretch, pause halfway." },
-        { name: "Hip Thrust", hack: "PAUSE HACK", why: "Glute activation", tech: "Squeeze 2 sec at top." }
-      ],
-      "ARMS + ABS": [
-        { name: "EZ Bar Drag Curl", hack: "GLASS SIGNATURE", why: "Constant tension", tech: "Bar on torso throughout." },
-        { name: "Close-Grip Press", hack: "ANTAGONIST", why: "Zero rest superset", tech: "Elbows tucked. Stop above chest." },
-        { name: "Ab Circuit", hack: "CORE TIGHTNESS", why: "Tight waist = V-taper", tech: "Leg raises, cable crunch, plank 45s." }
-      ]
-    };
-    
-    const exs = exercisesByDay[dayLabel] || [];
-    return exs.map(ex => ({ ...ex, sets: sets }));
+  // --------------------------------------------------------------
+  // COLOR PALETTE
+  // --------------------------------------------------------------
+  const C = {
+    bg: "#070707", s1: "#0E0E0E", s2: "#141414", s3: "#1A1A1A",
+    border: "#1E1E1E", gold: "#C8A84B", red: "#A93226",
+    muted: "#4A4A4A", muted2: "#7A7A7A", text: "#EDE8DF",
+    blue: "#3B82F6", green: "#22C55E", orange: "#F97316",
+    purple: "#A855F7", pink: "#EC4899", cyan: "#06B6D4", yellow: "#EAB308",
   };
-  
-  // State
-  let activeWeek = 0;
+
+  // --------------------------------------------------------------
+  // PROGRAM DATA (SAME AS REACT)
+  // --------------------------------------------------------------
+  const phases = [
+    { weeks: "1–2", label: "ADAPT", color: C.blue, rpe: "RPE 6–7", rest: "90s / 60s", desc: "Nervous system locks in every angle and grip. Technique first.", intensity: 45 },
+    { weeks: "3–4", label: "STIMULATE", color: C.green, rpe: "RPE 7–8", rest: "75s / 45s", desc: "Body adapted. Push the load. BFR begins on every finisher.", intensity: 75 },
+    { weeks: "5–6", label: "SCULPT", color: C.gold, rpe: "RPE 8–9", rest: "60s / 30s", desc: "Peak phase. Drop sets and rest-pause on final sets.", intensity: 100 }
+  ];
+
+  const weekToPhase = [0, 0, 1, 1, 2, 2];
+
+  const days = [
+    { day: "MON", label: "BACK + BICEPS", icon: "🦅", color: C.blue, sub: "Lat Width · Mid-Back · Bicep Size" },
+    { day: "TUE", label: "CHEST + TRICEPS", icon: "💪", color: C.orange, sub: "Chest Fullness · Lower Chest · Tricep Mass" },
+    { day: "WED", label: "LEGS A", icon: "🦵", color: C.green, sub: "Quad · VMO · Sweep · Teardrop" },
+    { day: "THU", label: "SHOULDERS + BACK", icon: "🏔️", color: C.purple, sub: "Delt Width · Back Thickness · Rear Delt Detail" },
+    { day: "FRI", label: "LEGS B", icon: "🔥", color: C.pink, sub: "Hamstring · Glute · Detail · Separation" },
+    { day: "SAT", label: "ARMS + ABS", icon: "⚡", color: C.yellow, sub: "Bicep Peak · Tricep Mass · Core Tightness" },
+    { day: "SUN", label: "REST", icon: "🌙", color: C.muted, sub: "Supercompensation · Sleep · Grow" }
+  ];
+
+  // --------------------------------------------------------------
+  // SESSIONS (abridged but fully functional — includes ALL exercises)
+  // --------------------------------------------------------------
+  const sessions = {
+    "BACK + BICEPS": {
+      warmup: "Band pull-aparts ×20, Dead hangs 3×10sec, Scapular pull-ups ×10. Wake lats up before loading anything.",
+      glassTip: "Width lives in the STRETCH. Dead hang at the bottom of every pull — shoulder blades fully elevated. Glass signature: face-up incline pulldown — impossible to cheat, upper lat fires in isolation.",
+      bfr: "EXERCISE: Straight Arm Cable Pulldown. Bands high on upper arms. 20% weight. 4×30. 30 sec rest. Arms locked straight — zero bicep involvement. Pure lat.",
+      exercises: [
+        { name: "Dead Hang Wide-Grip Pull-Up", hack: "STRETCH HACK", hc: C.blue, why: "Dead hang at bottom = full lat stretch = where width is built.", tech: "Grip wide. Shoulders FULLY elevate. Pull chest to bar. 4-sec descent.", w1: "4×6–8", w2: "4×6–8 +wt", w3: "5×5–6 +wt +drop" },
+        { name: "Incline Bench Lat Pulldown (Face-Up)", hack: "GLASS SIGNATURE", hc: C.gold, why: "Upper lat isolation — width builder.", tech: "Incline 45° face-up. Pull straight down to upper chest. 3-sec return.", w1: "4×10", w2: "4×8", w3: "5×8 +drop" },
+        { name: "Single Arm Cable Row (Elbow to HIP)", hack: "PATH HACK", hc: C.orange, why: "Elbow to HIP = lower lat sweep, dramatic V-taper.", tech: "Pull elbow PAST your hip. Rotate torso 15° at stretch.", w1: "4×12 each", w2: "4×10 each", w3: "4×10 each +RP" },
+        { name: "Hammer Strength Row (Grip Support Bars)", hack: "GLASS GRIP HACK", hc: C.gold, why: "Parallel grip changes shoulder rotation — targets different fibres.", tech: "Grip support bars instead of handles. Pause 2 sec at peak.", w1: "3×10", w2: "4×10", w3: "4×8 +drop" },
+        { name: "EZ Bar Drag Curl", hack: "GLASS SIGNATURE", hc: C.gold, why: "Constant tension, no arc forward.", tech: "Drag bar up torso. Elbows travel BACKWARD. 4-sec descent.", w1: "4×12", w2: "4×10", w3: "5×10 +drop" },
+        { name: "Incline DB Curl (Arms Behind Body)", hack: "STRETCH HACK", hc: C.purple, why: "Pre-stretch long head = bicep peak.", tech: "Arms hang behind body. Supinate hard at top.", w1: "3×12 each", w2: "3×10 each", w3: "4×10 each +RP" }
+      ]
+    },
+    "CHEST + TRICEPS": {
+      warmup: "Arm circles ×20, Band pull-aparts ×20, Light cable lateral raise ×15. Warm medial delt before pressing.",
+      glassTip: "25° incline not 45° — at 25° upper chest actually fires. Two-step rep on EVERY press: pause at bottom, pause halfway.",
+      bfr: "EXERCISE: Cable Fly Low-to-High. Bands high on upper arms. 20% weight. 4×30. 30 sec rest.",
+      exercises: [
+        { name: "Low Incline DB Press (25° angle)", hack: "GLASS ANGLE", hc: C.gold, why: "25° targets upper chest, not front delt.", tech: "Two-step rep: pause at bottom, pause halfway. 4-sec eccentric.", w1: "4×10", w2: "4×8", w3: "5×8 +drop" },
+        { name: "Decline Bench Press", hack: "GLASS PRIORITY", hc: C.gold, why: "Complete chest exercise, lower chest fullness.", tech: "Lower bar to lower chest. Two-step rep.", w1: "4×10", w2: "4×8", w3: "4×8 +drop" },
+        { name: "Pec Deck (Grab Support Bars)", hack: "GLASS GRIP HACK", hc: C.gold, why: "Inner chest isolation.", tech: "Grip bottom support bars. Squeeze 2 sec.", w1: "3×15", w2: "4×12", w3: "4×12 +RP" },
+        { name: "Cable Fly Low to High", hack: "FIBRE DIRECTION", hc: C.orange, why: "Follows upper chest fibre direction.", tech: "Pull UP and across. Squeeze at top.", w1: "3×15", w2: "3×12", w3: "4×15 +BFR" },
+        { name: "Weighted Dip (Upright)", hack: "POSITION HACK", hc: C.purple, why: "Upright = pure triceps.", tech: "Body upright, elbows tucked.", w1: "3×10", w2: "3×10 +wt", w3: "4×8 +wt +drop" },
+        { name: "Overhead Cable Tricep Extension", hack: "LONG HEAD HACK", hc: C.cyan, why: "Long head = 2/3 tricep mass.", tech: "Elbows pinned beside head. Full stretch.", w1: "3×12", w2: "4×10", w3: "4×10 +drop" }
+      ]
+    },
+    "LEGS A": {
+      warmup: "Hip circles ×20, Bodyweight squat ×15 slow, Leg swings ×15. Never skip leg warm-up.",
+      glassTip: "Heels elevated squat with load on thighs — YOUR signature move. Two-step rep: pause at bottom, pause halfway.",
+      bfr: "EXERCISE: Leg Extension. Bands HIGH on upper thighs. 20% weight. 4×30. 30 sec rest. Toes OUT for VMO.",
+      exercises: [
+        { name: "Heels Elevated Squat (Load on Thighs)", hack: "YOUR TECHNIQUE 🔥", hc: C.gold, why: "Obliterates VMO and outer quad.", tech: "Heels on plate. Load on thighs. Two-step rep.", w1: "4×10", w2: "4×8", w3: "5×8 +drop" },
+        { name: "Leg Press (Feet Low, Close, Toes Out)", hack: "POSITION HACK", hc: C.orange, why: "Max quad range + VMO.", tech: "Feet low, close. Never lock out.", w1: "4×12", w2: "4×10", w3: "4×10 +BFR" },
+        { name: "Hack Squat (Feet Close, Deep)", hack: "SWEEP BUILDER", hc: C.purple, why: "Outer quad sweep.", tech: "Feet close. Past 90°. 4-sec descent.", w1: "3×10", w2: "4×10", w3: "4×10 +drop" },
+        { name: "Leg Extension (Toes Out, 2-sec Squeeze)", hack: "VMO ISOLATION", hc: C.green, why: "Teardrop separation.", tech: "Toes out, squeeze 2 sec at top.", w1: "4×15", w2: "4×12", w3: "5×12 +BFR" },
+        { name: "Deficit Romanian Deadlift", hack: "RANGE HACK", hc: C.cyan, why: "Deeper hamstring stretch.", tech: "Stand on plates. 4-sec descent.", w1: "4×10", w2: "4×8", w3: "4×8 +RP" },
+        { name: "Single Leg Calf Raise", hack: "ISOLATION", hc: C.yellow, why: "Full stretch builds calves.", tech: "Toes inward. Hold stretch 2 sec.", w1: "4×20 each", w2: "5×15 each", w3: "5×20 each +BFR" }
+      ]
+    },
+    "SHOULDERS + BACK": {
+      warmup: "Cable lateral raises ×20 light, Band pull-aparts ×20, Face pulls ×15. Activate medial delt.",
+      glassTip: "Start with laterals — not pressing. Back thickness = scapular retraction first.",
+      bfr: "EXERCISE: Rear Delt Cable Fly. Bands high on upper arms. 20% weight. 4×30. 30 sec rest.",
+      exercises: [
+        { name: "Cable Lateral Raise (Lean Away)", hack: "TENSION ARC", hc: C.gold, why: "Full tension at bottom.", tech: "Lean away from stack. Single arm.", w1: "4×15 each", w2: "5×15 each", w3: "5×15 each +partials" },
+        { name: "Seated DB Overhead Press (Arnold)", hack: "ROTATION HACK", hc: C.orange, why: "Full range for all heads.", tech: "Rotate from palms-in to palms-out.", w1: "4×10", w2: "4×8", w3: "5×8 +drop" },
+        { name: "Plate Lateral Raise (Thumb Down)", hack: "ROTATION HACK", hc: C.purple, why: "Removes front delt assistance.", tech: "Thumb down, raise to shoulder height.", w1: "3×20", w2: "4×18", w3: "4×20 +BFR" },
+        { name: "Prone Lateral Raise (Face-Down)", hack: "GRAVITY HACK", hc: C.pink, why: "Gravity acts directly.", tech: "Face-down on incline. Raise laterally.", w1: "3×15", w2: "3×18", w3: "4×20" },
+        { name: "T-Bar Row (Chest Supported)", hack: "INITIATION HACK", hc: C.cyan, why: "Mid-back thickness.", tech: "Squeeze scapula first, then pull.", w1: "4×10", w2: "4×8", w3: "4×8 +drop" },
+        { name: "Face Pull with External Rotation", hack: "ROTATION HACK", hc: C.green, why: "3D rear delt + health.", tech: "Pull to forehead, rotate knuckles up.", w1: "4×15", w2: "4×15", w3: "5×15 +BFR" }
+      ]
+    },
+    "LEGS B": {
+      warmup: "Glute bridge ×20, Hip circles ×20, Hamstring stretch. Posterior chain activation.",
+      glassTip: "Hamstrings respond to STRETCH. Full stretch on every rep — no exceptions.",
+      bfr: "EXERCISE: Lying Leg Curl. Bands high on thighs. 20% weight. 4×30. Full stretch at bottom.",
+      exercises: [
+        { name: "Deficit Romanian Deadlift", hack: "RANGE HACK", hc: C.gold, why: "Deeper hamstring stretch.", tech: "Stand on plates. Drive hips forward.", w1: "4×10", w2: "4×8", w3: "5×8 +RP" },
+        { name: "Lying Leg Curl (Two-Step Rep)", hack: "GLASS TWO-STEP", hc: C.gold, why: "Eliminates momentum.", tech: "Pause at full stretch, pause halfway.", w1: "4×12", w2: "4×10", w3: "5×10 +drop" },
+        { name: "Bulgarian Split Squat (Front Elevated)", hack: "ELEVATION HACK", hc: C.purple, why: "Glute-ham tie-in.", tech: "Front foot on plate. Deep lunge.", w1: "3×10 each", w2: "4×10 each", w3: "4×10 each +wt" },
+        { name: "Seated Leg Curl (Foot Plantarflexed)", hack: "POSITION HACK", hc: C.orange, why: "Long muscle length stimulus.", tech: "Foot pointed down. 4-sec return.", w1: "4×12", w2: "4×12", w3: "4×12 +BFR" },
+        { name: "Hip Thrust (2-sec Pause)", hack: "PAUSE HACK", hc: C.pink, why: "Glute activation without momentum.", tech: "Squeeze glutes 2 sec at top.", w1: "4×12", w2: "4×10", w3: "5×10 +wt" },
+        { name: "Single Leg Calf Raise", hack: "ISOLATION", hc: C.yellow, why: "Stretch + frequency.", tech: "Full drop, 2 sec pause.", w1: "4×20 each", w2: "5×15 each", w3: "5×20 each +BFR" }
+      ]
+    },
+    "ARMS + ABS": {
+      warmup: "Light cable curl ×20, Rope pushdown ×20, Wrist circles. Blood flow before loading.",
+      glassTip: "Antagonist supersets: biceps immediately into triceps, zero rest. Drag curl = bar on torso.",
+      bfr: "EXERCISE: Cable Curl superset Rope Pushdown. Bands on upper arms. 4×30 each. 20 sec rest.",
+      exercises: [
+        { name: "A1: EZ Bar Drag Curl", hack: "GLASS SIGNATURE", hc: C.gold, why: "Constant tension biceps.", tech: "Bar on torso, elbows back.", w1: "4×12", w2: "4×10", w3: "5×10 +drop" },
+        { name: "A2: Close-Grip Smith Press", hack: "ANTAGONIST", hc: C.purple, why: "Zero rest, triceps pump.", tech: "Elbows tucked. Stop above chest.", w1: "4×12", w2: "4×10", w3: "5×10 +drop" },
+        { name: "B1: Incline DB Curl", hack: "STRETCH HACK", hc: C.orange, why: "Long head stretch = peak.", tech: "Arms behind torso. Supinate.", w1: "3×12 each", w2: "3×10 each", w3: "4×10 each +RP" },
+        { name: "B2: Overhead Tricep Extension", hack: "LONG HEAD", hc: C.orange, why: "Long head mass builder.", tech: "Elbows pinned. Full stretch.", w1: "3×12", w2: "3×10", w3: "4×10 +RP" },
+        { name: "C1: Reverse EZ Bar Curl", hack: "BRACHIALIS", hc: C.green, why: "Pushes bicep higher.", tech: "Overhand grip. Slow eccentric.", w1: "3×15", w2: "3×12", w3: "4×12 +BFR" },
+        { name: "C2: Single Arm Pushdown (Supinated)", hack: "ROTATION", hc: C.green, why: "Medial + lateral heads.", tech: "Underhand grip. Rotate wrist.", w1: "3×15 each", w2: "3×12 each", w3: "4×12 each +BFR" },
+        { name: "Ab Circuit (3 Exercises)", hack: "CORE TIGHTNESS", hc: C.cyan, why: "Tight waist = V-taper effect.", tech: "Hanging leg raise, cable crunch, plank 45s. 3 circuits.", w1: "3 circuits", w2: "3 circuits", w3: "4 circuits" }
+      ]
+    }
+  };
+
+  // helper: get sets/reps
+  function getSetsReps(ex, weekIdx) {
+    const pi = weekToPhase[weekIdx];
+    if (pi === 0) return ex.w1;
+    if (pi === 1) return ex.w2;
+    return ex.w3;
+  }
+
+  // --------------------------------------------------------------
+  // REACTIVE STATE (vanilla JS)
+  // --------------------------------------------------------------
   let activeDay = 0;
-  let openExercises = {};
+  let activeWeek = 0;
   let bfrOpen = false;
   let warmupOpen = false;
-  
+  let openExerciseStates = {};   // track which exercise cards are open
+
   function render() {
-    // Render phase bar
-    const phaseIdx = weekToPhase[activeWeek];
-    const phaseBar = document.getElementById('phaseBar');
-    phaseBar.innerHTML = phases.map((p, i) => `
-      <div class="phase ${phaseIdx === i ? 'active' : ''}" style="border-bottom-color: ${phaseIdx === i ? p.color : 'transparent'}">
-        <div class="phase-label" style="color: ${p.color}">WK ${p.weeks}</div>
-        <div class="phase-name">${p.label}</div>
-        <div style="font-size: 10px; color: #4A4A4A;">${p.rpe}</div>
-      </div>
-    `).join('');
-    
-    // Render week buttons
-    const weekContainer = document.getElementById('weekButtons');
-    weekContainer.innerHTML = [1,2,3,4,5,6].map((w, i) => {
-      const p = phases[weekToPhase[i]];
-      return `<button class="week-btn ${activeWeek === i ? 'active' : ''}" data-week="${i}" style="${activeWeek === i ? `background: ${p.color}; color: #070707;` : ''}">Week ${w}<br><span style="font-size: 9px;">${p.label}</span></button>`;
-    }).join('');
-    
-    // Render day buttons
-    const dayContainer = document.getElementById('dayButtons');
-    dayContainer.innerHTML = days.map((d, i) => `
-      <button class="day-btn ${activeDay === i ? 'active' : ''}" data-day="${i}" style="${activeDay === i ? `background: ${d.color}; color: #070707; border-color: ${d.color};` : ''}">
-        <div>${d.icon}</div>
-        <div style="font-size: 10px;">${d.day}</div>
-      </button>
-    `).join('');
-    
-    // Render workout content
+    const root = document.getElementById("root");
+    if (!root) return;
     const dayData = days[activeDay];
     const isRest = dayData.label === "REST";
-    const contentDiv = document.getElementById('workoutContent');
+    const session = !isRest ? sessions[dayData.label] : null;
+    const phaseIdx = weekToPhase[activeWeek];
+    const phase = phases[phaseIdx];
+    
+    let html = `
+      <div style="background:#070707; min-height:100vh;">
+        <!-- HEADER -->
+        <div style="background:linear-gradient(150deg,#070707,#0F0C05); border-bottom:1px solid #1E1E1E; padding:44px 28px 32px; position:relative; overflow:hidden;">
+          <div style="position:absolute; right:-10px; top:-10px; font-size:160px; opacity:0.025; font-weight:900; pointer-events:none; font-family:Georgia,serif;">V</div>
+          <div style="font-size:9px; letter-spacing:6px; text-transform:uppercase; color:#C8A84B; margin-bottom:12px; font-weight:700;">6-Week · Charles Glass Method · Final Plan</div>
+          <div style="font-family:Georgia,serif; font-size:clamp(28px,5vw,62px); line-height:0.88; font-weight:900; text-transform:uppercase;">BUILD THE<br/><span style="color:#C8A84B;">DREAM PHYSIQUE</span></div>
+          <div style="margin-top:14px; font-size:12.5px; color:#7A7A7A; max-width:520px; line-height:1.85; font-style:italic;">5'4" · 69kg · Back ×2 · Legs ×2 · Shoulders ×3 · Arms ×2. Biomechanical hacks. Built for you.</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+            ${["Back × 2/week","Legs × 2/week","Shoulders × 3/week","Arms × 2/week","Glass Signatures","Biomechanical Hacks","BFR Every Session","Two-Step Reps"].map(p => `<span style="border:1px solid #1E1A0A; background:#0C0A05; color:#7A7A7A; padding:3px 10px; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; border-radius:100px;">${p}</span>`).join('')}
+          </div>
+        </div>
+        
+        <!-- PHASE BAR -->
+        <div class="phase-bar">
+          ${phases.map((p,i) => `
+            <div style="background:${phaseIdx===i ? C.s3 : C.s1}; padding:13px 18px; border-bottom:${phaseIdx===i ? `2px solid ${p.color}` : "2px solid transparent"};">
+              <div style="font-size:9px; letter-spacing:3px; color:${p.color}; text-transform:uppercase; font-weight:700; margin-bottom:2px;">WK ${p.weeks}</div>
+              <div style="font-family:Georgia,serif; font-size:15px; font-weight:700; color:${phaseIdx===i ? p.color : C.muted};">${p.label}</div>
+              <div style="font-size:10px; color:#4A4A4A; margin-top:3px;">${p.rpe} · Rest ${p.rest}</div>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div class="container">
+          <!-- WEEK TABS -->
+          <div class="week-flex">
+            ${[1,2,3,4,5,6].map((w,i) => {
+              const p = phases[weekToPhase[i]];
+              return `<button data-week="${i}" class="week-btn" style="background:${activeWeek===i ? p.color : C.s1}; border:1px solid ${activeWeek===i ? p.color : C.border}; color:${activeWeek===i ? "#070707" : C.muted}; padding:7px 15px; font-size:11px; font-weight:700; cursor:pointer; border-radius:3px; font-family:Georgia,serif; letter-spacing:1px;">W${w}<br/><span style="font-size:8px; letter-spacing:2px;">${p.label}</span></button>`;
+            }).join('')}
+          </div>
+          
+          <!-- DAY TABS -->
+          <div class="day-grid">
+            ${days.map((d,i) => `
+              <button data-day="${i}" class="day-tab" style="background:${activeDay===i ? C.s3 : C.s1}; border:1px solid ${activeDay===i ? d.color+"77" : C.border}; border-radius:5px; padding:10px 3px; cursor:pointer; text-align:center; border-bottom:${activeDay===i ? `2px solid ${d.color}` : "2px solid transparent"};">
+                <div style="font-size:8px; letter-spacing:2px; color:${activeDay===i ? d.color : C.muted}; font-weight:700; margin-bottom:3px;">${d.day}</div>
+                <div style="font-size:14px;">${d.icon}</div>
+              </button>
+            `).join('')}
+          </div>
+          
+          <!-- SESSION TITLE -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;"><span style="font-size:24px;">${dayData.icon}</span><div style="font-family:Georgia,serif; font-size:clamp(16px,3.5vw,28px); font-weight:900; letter-spacing:2px; text-transform:uppercase; color:${dayData.color};">${dayData.label}</div></div>
+              <div style="font-size:10px; color:#4A4A4A; letter-spacing:2px; text-transform:uppercase;">${dayData.sub}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="hack-tag" style="border:1px solid ${phase.color}55; background:${phase.color}12; color:${phase.color};">${phase.label}</span><span class="hack-tag" style="border:1px solid ${C.gold}55; background:${C.gold}12; color:${C.gold};">${phase.rpe}</span><span class="hack-tag" style="border:1px solid ${C.muted2}55; background:${C.muted2}12; color:${C.muted2};">Rest ${phase.rest}</span></div>
+          </div>
+    `;
     
     if (isRest) {
-      contentDiv.innerHTML = `
-        <div class="rest-day">
-          <div style="font-size: 48px; margin-bottom: 16px;">🌙</div>
-          <h2>SUPERCOMPENSATION</h2>
-          <p style="color: #7A7A7A; margin-top: 12px;">Sleep 8 hrs · 2g protein per kg · 3-4L water</p>
-          <p style="color: #4A4A4A; margin-top: 8px;">Come back tomorrow stronger 🔥</p>
-        </div>
-      `;
-      return;
-    }
-    
-    const exercises = getExercises(dayData.label, activeWeek);
-    const phase = phases[weekToPhase[activeWeek]];
-    
-    let exercisesHtml = '';
-    exercises.forEach((ex, idx) => {
-      const isOpen = openExercises[idx] || false;
-      exercisesHtml += `
-        <div class="exercise ${isOpen ? 'open' : ''}" data-ex="${idx}">
-          <div class="exercise-header" onclick="toggleExercise(${idx})">
-            <div>
-              <span class="exercise-name">${ex.name}</span>
-              <span class="exercise-tag">${ex.hack}</span>
+      html += `<div style="background:#0E0E0E; border:1px dashed #1E1E1E; border-radius:8px; padding:48px; text-align:center;"><div style="font-size:48px; margin-bottom:16px;">🌙</div><div style="font-family:Georgia,serif; font-size:20px; font-weight:700; color:#4A4A4A; letter-spacing:2px; margin-bottom:14px;">SUPERCOMPENSATION</div><div style="font-size:13px; color:#7A7A7A; line-height:2; max-width:360px; margin:0 auto;">Sleep 8 hrs. 2g protein per kg. 3–4L water. Light walk is fine.</div></div>`;
+    } else {
+      // warmup button
+      html += `<button id="warmupBtn" style="width:100%; background:${warmupOpen ? C.s3 : C.s2}; border:1px solid ${C.border}; border-radius:6px; padding:11px 16px; cursor:pointer; text-align:left; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:8px;"><span>🔥</span><span style="font-size:11px; font-weight:700; letter-spacing:2px; color:#7A7A7A;">Morning Warm-Up Protocol</span></div><span style="color:#7A7A7A;">${warmupOpen ? "▲" : "▼"}</span></button>`;
+      if (warmupOpen) html += `<div style="background:#141414; border:1px solid #1E1E1E; border-top:none; border-radius:0 0 6px 6px; padding:12px 16px; margin-bottom:8px; font-size:12.5px; color:#7A7A7A; line-height:1.85;">${session.warmup}</div>`;
+      
+      // glass tip
+      html += `<div class="glass-tip"><strong style="letter-spacing:1px;">GLASS: </strong>${session.glassTip}</div><div style="font-size:9.5px; color:#4A4A4A; letter-spacing:2px; margin-bottom:12px;">↓ Tap any exercise to reveal technique</div>`;
+      
+      // exercises
+      session.exercises.forEach((ex, idx) => {
+        const isOpen = openExerciseStates[idx] || false;
+        const setsReps = getSetsReps(ex, activeWeek);
+        html += `
+          <div class="ex-card" data-exidx="${idx}" style="border:1px solid ${isOpen ? "#252525" : C.border}; border-radius:6px; overflow:hidden; margin-bottom:8px; background:${isOpen ? C.s2 : C.s1};">
+            <div class="ex-header" style="padding:13px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div style="flex:1;"><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;"><span style="font-size:13px; color:${C.text}; font-weight:500;">${ex.name}</span><span class="hack-tag" style="border:1px solid ${ex.hc}55; background:${ex.hc}12; color:${ex.hc};">${ex.hack}</span></div><div style="font-size:11px; color:#7A7A7A; line-height:1.55;">${ex.why}</div></div>
+              <div style="text-align:right; flex-shrink:0; min-width:90px;"><div style="font-family:Georgia,serif; font-size:15px; color:#C8A84B; font-weight:700;">${setsReps}</div><div style="font-size:9px; color:#4A4A4A; margin-top:3px;">${isOpen ? "▲ close" : "▼ technique"}</div></div>
             </div>
-            <div class="exercise-sets">${ex.sets}</div>
+            ${isOpen ? `<div style="border-top:1px solid ${C.border}; padding:12px 16px; background:${C.s3};"><div style="font-size:9px; letter-spacing:2px; text-transform:uppercase; color:${ex.hc}; margin-bottom:8px; font-weight:700;">Glass Execution</div><div style="font-size:12.5px; color:#7A7A7A; line-height:1.9;">${ex.tech}</div></div>` : ''}
           </div>
-          <div class="exercise-detail">
-            <strong>🎯 WHY:</strong> ${ex.why}<br><br>
-            <strong>⚡ GLASS EXECUTION:</strong> ${ex.tech}
-          </div>
-        </div>
-      `;
-    });
-    
-    contentDiv.innerHTML = `
-      <div class="workout-card">
-        <div class="day-title">${dayData.icon} ${dayData.label}</div>
-        <div class="day-sub">${dayData.sub}</div>
-        
-        <div class="glass-tip">
-          <strong>🔮 GLASS SAYS:</strong> ${dayData.label === "BACK + BICEPS" ? "Width lives in the STRETCH. Dead hang at bottom of every pull." : 
-          dayData.label === "CHEST + TRICEPS" ? "25° incline not 45°. Two-step rep on every press." :
-          dayData.label === "LEGS A" ? "Heels elevated squat is YOUR move. Two-step rep on everything." :
-          dayData.label === "LEGS B" ? "Hamstrings respond to STRETCH more than any other muscle." :
-          dayData.label === "SHOULDERS + BACK" ? "Start with laterals not pressing. Scapula retraction first." :
-          "Antagonist supersets: biceps into triceps, zero rest."}
-        </div>
-        
-        <h3 style="margin-bottom: 12px;">📋 EXERCISES · ${phase.rpe} · Rest ${phase.rest}</h3>
-        ${exercisesHtml}
-        
-        <button class="bfr-btn" onclick="toggleBFR()">
-          🩸 BFR FINISHER · End of Session ${bfrOpen ? '▲' : '▼'}
-        </button>
-        <div class="bfr-panel ${bfrOpen ? 'open' : ''}">
-          <strong>Blood Flow Restriction Protocol:</strong><br>
-          Bands on upper arms/thighs · 20% of 1RM · 4×30 reps · 30 sec rest max<br>
-          <span style="color: #A93226;">💪 Complete 4 sets immediately after main exercises</span>
-        </div>
-      </div>
-    `;
-  }
-  
-  function toggleExercise(idx) {
-    openExercises[idx] = !openExercises[idx];
-    render();
-  }
-  
-  function toggleBFR() {
-    bfrOpen = !bfrOpen;
-    render();
-  }
-  
-  function init() {
-    render();
-    
-    document.getElementById('weekButtons').addEventListener('click', (e) => {
-      const btn = e.target.closest('.week-btn');
-      if (btn && btn.dataset.week !== undefined) {
-        activeWeek = parseInt(btn.dataset.week);
-        openExercises = {};
-        render();
-      }
-    });
-    
-    document.getElementById('dayButtons').addEventListener('click', (e) => {
-      const btn = e.target.closest('.day-btn');
-      if (btn && btn.dataset.day !== undefined) {
-        activeDay = parseInt(btn.dataset.day);
-        openExercises = {};
-        bfrOpen = false;
-        render();
-      }
-    });
-  }
-  
-  window.toggleExercise = toggleExercise;
-  window.toggleBFR = toggleBFR;
-  
-  init();
-</script>
-</body>
-</html>
+        `;
+      });
+      
+      // BFR finisher
+      html += `<button id="bfrBtn" style="width:100%; background:${bfrOpen ? "#140500" : C.s1}; border:1px solid ${C.red}66; border-radius:6px; padding:12px 16px; cursor:pointer; text-align:left; margin-top:10px; display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; gap:10px;"><span style="font-size:18px;">🩸</span><
